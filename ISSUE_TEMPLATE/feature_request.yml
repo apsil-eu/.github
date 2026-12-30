@@ -1,0 +1,52 @@
+name: Feature Request
+description: Propose an improvement for an Apsil (apsil.eu) repository
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!NOTE]
+        > **Scope & Non-Goals Reminder**
+        > Apsil is a solo-maintained, **100% self-funded, local-first, read-only** community tool. Out of scope:
+        > - Memory reading, DLL injection, DirectX/Vulkan hooking, or admin/UAC privileges
+        > - Automated gameplay, macros, or `TriggerGameAction` calls (gRPC is strictly read-only)
+        > - `.p4k` extraction or copyrighted CIG assets in public repositories
+        > - Server-side replay uploads, external CDNs/trackers, ads, paywalls, or donations
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Target component
+      options:
+        - Apsil Agent (Windows recorder / OCR / Solo HUD)
+        - Apsil Replay Viewer (3D/2D debrief / metrics / video sync)
+        - Apsil Web / Trust Center / Optional Portal & API
+        - Apsil Contracts (schemas / spec / design tokens)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What flight-review or workflow problem are you trying to solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the desired behavior while keeping Apsil read-only and local-first.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: scope_check
+    attributes:
+      label: Boundary confirmation
+      options:
+        - label: This request respects Apsil's read-only telemetry boundary, strict CSP, and zero-.p4k / zero-monetization policy.
+          required: true

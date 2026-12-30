@@ -1,0 +1,79 @@
+name: Bug Report
+description: Report a bug in an Apsil (apsil.eu) project
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!CAUTION]
+        > **PRIVACY & IP WARNING — READ BEFORE SUBMITTING**
+        > **NEVER paste or attach:**
+        > - Your Star Citizen **`Client ID`**, **`USER.cfg` secrets**, **gRPC passphrase**, session cookies, or private tokens
+        > - Raw **`.p4k`** game files or copyrighted CIG assets
+        > - Unredacted `client.local.json` or raw capture files containing personal identifiers
+        >
+        > For **security vulnerabilities**, do **not** open a public issue — email `contact@apsil.eu` (`[INCIDENT-SEC]`) or see [apsil.eu/security.html](https://apsil.eu/security.html).
+
+  - type: input
+    id: version
+    attributes:
+      label: Apsil version
+      description: Version of Apsil Agent, Web/Viewer, or Contracts
+      placeholder: "e.g. v0.9.0"
+    validations:
+      required: true
+
+  - type: input
+    id: game_version
+    attributes:
+      label: Star Citizen version & channel
+      description: Game version where the issue occurred (or N/A)
+      placeholder: "e.g. Star Citizen 5.0.4 LIVE"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Apsil Agent (Windows recorder / OCR / read-only gRPC)
+        - Apsil Replay Viewer (replay.apsil.eu / video sync)
+        - Apsil Web / Trust Center / Optional Portal & API
+        - Apsil Contracts (schemas / .apreplay spec / tokens)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps to trigger the issue
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs. actual behavior
+      description: What you expected to happen and what happened instead
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Environment & redacted diagnostic log note
+      description: "OS / browser / .NET 10 runtime details. For Apsil Agent, use Debug -> 'Export diagnostic' (automatically redacts secrets and omits raw frames)."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Privacy & IP checklist
+      options:
+        - label: I confirm this report contains ZERO Star Citizen Client IDs, USER.cfg secrets, gRPC passphrases, private tokens, or .p4k files.
+          required: true
